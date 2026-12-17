@@ -165,7 +165,7 @@ public class Http2AsyncUpgradeHandler extends Http2UpgradeHandler {
             }
         }
         if (endOfStream) {
-            stream.sentEndOfStream();
+            sentEndOfStream(stream);
         }
     }
 
@@ -189,10 +189,7 @@ public class Http2AsyncUpgradeHandler extends Http2UpgradeHandler {
         header[3] = FrameType.DATA.getIdByte();
         if (finished) {
             header[4] = FLAG_END_OF_STREAM;
-            stream.sentEndOfStream();
-            if (!stream.isActive()) {
-                activeRemoteStreamCount.decrementAndGet();
-            }
+            sentEndOfStream(stream);
         }
         if (writeable) {
             ByteUtil.set31Bits(header, 5, stream.getIdentifier().intValue());
@@ -295,10 +292,7 @@ public class Http2AsyncUpgradeHandler extends Http2UpgradeHandler {
             header[3] = FrameType.DATA.getIdByte();
             if (finished) {
                 header[4] = FLAG_END_OF_STREAM;
-                sendfile.stream.sentEndOfStream();
-                if (!sendfile.stream.isActive()) {
-                    activeRemoteStreamCount.decrementAndGet();
-                }
+                sentEndOfStream(sendfile.stream);
             }
             if (writeable) {
                 ByteUtil.set31Bits(header, 5, sendfile.stream.getIdentifier().intValue());
@@ -356,10 +350,7 @@ public class Http2AsyncUpgradeHandler extends Http2UpgradeHandler {
             header[3] = FrameType.DATA.getIdByte();
             if (finished) {
                 header[4] = FLAG_END_OF_STREAM;
-                sendfile.stream.sentEndOfStream();
-                if (!sendfile.stream.isActive()) {
-                    activeRemoteStreamCount.decrementAndGet();
-                }
+                sentEndOfStream(sendfile.stream);
             }
             if (writeable) {
                 ByteUtil.set31Bits(header, 5, sendfile.stream.getIdentifier().intValue());
