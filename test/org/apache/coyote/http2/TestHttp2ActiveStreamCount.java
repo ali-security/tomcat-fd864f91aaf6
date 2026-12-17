@@ -384,6 +384,10 @@ public class TestHttp2ActiveStreamCount extends Http2TestBase {
         int maxConcurrentStreams = 3;
         enableTesterHttp2(maxConcurrentStreams);
         http2Protocol.setMaxHeaderCount(10);
+        // Every stream is reset by the server. Disable the overhead protection
+        // for reset frames as it would (correctly) close the connection before
+        // the concurrent stream limit can be tested.
+        http2Protocol.setOverheadResetFactor(0);
         configureAndStartTesterWebApplication();
         openClientConnection();
         doHttpUpgrade();

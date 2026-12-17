@@ -54,11 +54,15 @@ public class Http2Protocol implements UpgradeProtocol {
     // This default is defined by the HTTP/2 specification
     static final int DEFAULT_INITIAL_WINDOW_SIZE = (1 << 16) - 1;
 
-    // Default factor used when adjusting overhead count for reset frames. The
-    // overhead count is reduced by 1 for each non-overhead frame so, with the
-    // default, the connection will be closed if more than approximately one in
-    // three streams is reset by the client.
-    static final int DEFAULT_OVERHEAD_RESET_FACTOR = 3;
+    // Initial value of the overhead count. The connection is closed once the
+    // overhead count exceeds zero.
+    static final int DEFAULT_OVERHEAD_INITIAL_COUNT = -100;
+    // Default factor used when adjusting overhead count for reset frames
+    // (received or sent)
+    static final int DEFAULT_OVERHEAD_RESET_FACTOR = 50;
+    // Default factor used when reducing overhead count for non-overhead frames.
+    // Not currently configurable.
+    static final int DEFAULT_OVERHEAD_REDUCTION_FACTOR = -20;
 
     private static final String HTTP_UPGRADE_NAME = "h2c";
     private static final String ALPN_NAME = "h2";
