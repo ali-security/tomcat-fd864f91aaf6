@@ -281,12 +281,6 @@ public class OpenSSLContext implements org.apache.tomcat.util.net.SSLContext {
                 // Set certificate chain file
                 SSLContext.setCertificateChainFile(ctx,
                         SSLHostConfig.adjustRelativePath(certificate.getCertificateChainFile()), false);
-                // Set revocation
-                SSLContext.setCARevocation(ctx,
-                        SSLHostConfig.adjustRelativePath(
-                                sslHostConfig.getCertificateRevocationListFile()),
-                        SSLHostConfig.adjustRelativePath(
-                                sslHostConfig.getCertificateRevocationListPath()));
             } else {
                 x509KeyManager = chooseKeyManager(kms);
                 String alias = certificate.getCertificateKeyAlias();
@@ -307,6 +301,12 @@ public class OpenSSLContext implements org.apache.tomcat.util.net.SSLContext {
                     SSLContext.addChainCertificateRaw(ctx, chain[i].getEncoded());
                 }
             }
+            // Set revocation
+            SSLContext.setCARevocation(ctx,
+                    SSLHostConfig.adjustRelativePath(
+                            sslHostConfig.getCertificateRevocationListFile()),
+                    SSLHostConfig.adjustRelativePath(
+                            sslHostConfig.getCertificateRevocationListPath()));
             // Client certificate verification
             int value = 0;
             switch (sslHostConfig.getCertificateVerification()) {
